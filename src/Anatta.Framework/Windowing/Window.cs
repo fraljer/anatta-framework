@@ -1,4 +1,5 @@
 using Anatta.Framework.Configuration;
+using Anatta.Framework.Windowing;
 using OpenTK.Graphics.OpenGL;
 using OpenTK.Mathematics;
 using OpenTK.Windowing.GraphicsLibraryFramework;
@@ -29,9 +30,9 @@ public class Window : IDisposable {
         remove => _backend.Unload -= value;
     }
 
-    internal Window(Vector2i size, string title) {
+    internal Window(GameOptions options) {
         _backend = FrameworkConfig.sRenderer.Value switch {
-            Renderer.GL => new DefaultWindowBackend(size, title),
+            Renderer.GL => new DefaultWindowBackend(options),
             var r => throw new NotSupportedException(
                 $"Renderer {r} is not supported on this platform.")
         };

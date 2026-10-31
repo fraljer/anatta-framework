@@ -2,6 +2,7 @@
 using Anatta.Framework.Graphics.Helpers;
 using Anatta.Framework.Graphics.Interfaces;
 using Anatta.Framework.Graphics.Rendering;
+using Anatta.Framework.Graphics.Sprites;
 using Anatta.Framework.Threading;
 using OpenTK.Mathematics;
 
@@ -9,6 +10,16 @@ namespace Anatta.Framework.Graphics;
 
 public abstract class Drawable : IDrawable, IUpdatable {
     public virtual RenderCommand BuildRenderCommand(Vector2i screenSize) => default;
+    protected Vector2 GetScaledSize() => GetSize() * Scale * SpriteManager.WindowRatio;
+
+    internal (Vector2 Pos, Vector2 Size) GetScreenRect(Vector2i screen) {
+        float ratio = SpriteManager.WindowRatio;
+        Vector2 size = GetSize() * Scale * ratio;
+        Vector2 origin = AnchorHelper.ToNormalised(Origin) * size;
+        Vector2 anchor = AnchorHelper.ToNormalised(Anchor) * new Vector2(screen.X, screen.Y);
+        return (Position * ratio - origin + anchor, size);
+    }
+
     public Vector2 Position { get; set; }
     public Vector2 Scale { get; set; } = Vector2.One;
     public float CornerRadius { get; set; }

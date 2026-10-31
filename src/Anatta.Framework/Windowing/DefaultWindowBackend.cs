@@ -1,4 +1,5 @@
 using Anatta.Framework.Input;
+using Anatta.Framework.Windowing;
 using OpenTK.Graphics;
 using OpenTK.Graphics.OpenGL;
 using OpenTK.Mathematics;
@@ -28,12 +29,12 @@ internal class DefaultWindowBackend : IWindowBackend {
     public event Action? Unload;
 
 
-    public DefaultWindowBackend(Vector2i size, string title) {
-        Size = size;
+    public DefaultWindowBackend(GameOptions options) {
+        Size = options.WindowSize;
 
         _windowManager = new WindowManager() {
-            Width = size.X,
-            Height = size.Y,
+            Width = Size.X,
+            Height = Size.Y,
         };
 
         SDL.Init(SDL.InitFlags.Video);
@@ -45,9 +46,9 @@ internal class DefaultWindowBackend : IWindowBackend {
         SDL.GLSetAttribute(SDL.GLAttr.DepthSize, 24);
 
         _window = SDL.CreateWindow(
-            title,
-            size.X,
-            size.Y,
+            $@"anatta running @""{options.GameTitle}""",
+            Size.X,
+            Size.Y,
             SDL.WindowFlags.OpenGL | SDL.WindowFlags.Resizable
         );
         if (HideCursor) {

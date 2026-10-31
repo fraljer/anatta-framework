@@ -12,7 +12,7 @@ public class Sprite(Texture texture) : Drawable, ITexturedDrawable {
     public override Vector2 GetSize() => new Vector2(Texture.Width, Texture.Height);
 
     public override RenderCommand BuildRenderCommand(Vector2i screenSize) {
-        var size = new Vector2(Texture.Width * Scale.X, Texture.Height * Scale.Y);
+        var size = GetScaledSize();
         var tint = Colour.Top.ToVector4();
         return new RenderCommand {
             Texture = Texture,

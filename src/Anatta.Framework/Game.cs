@@ -2,6 +2,7 @@ using Anatta.Framework.Configuration;
 using Anatta.Framework.Graphics.Sprites;
 using Anatta.Framework.Logging;
 using Anatta.Framework.Threading;
+using Anatta.Framework.Windowing;
 using OpenTK.Mathematics;
 using System.Runtime.InteropServices;
 
@@ -27,11 +28,11 @@ public class Game : IDisposable {
 
     public static Game Instance;
 
-    protected Game(Vector2i size, string title = "Untitled") {
+    protected Game(GameOptions options) {
 
         Config = new FrameworkConfig();
 
-        _window = new(size, title);
+        _window = new(options);
         Window = _window;
 
         _window.Load += OnLoad;

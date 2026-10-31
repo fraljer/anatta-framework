@@ -15,6 +15,13 @@ public class SpriteManager : IDisposable {
     private readonly List<IDrawable> _managables = new();
     public static Vector2i ScreenSize { get; set; }
 
+    /// <summary>
+    /// The target window size that <see cref="WindowRatio"/> will use.
+    /// </summary>
+    public static Vector2i TargetWindowSize { get; set; } = new(1020, 720);
+
+    public static float WindowRatio => (float)ScreenSize.Y / TargetWindowSize.Y; 
+
     internal IRenderer Renderer;
 
     private bool _wasMouseDown;
@@ -65,7 +72,8 @@ public class SpriteManager : IDisposable {
 
         var mousePos = new Vector2(Mouse.X, Mouse.Y);
 
-        Vector2 size = sprite.GetSize() * sprite.Scale;
+        float ratio = WindowRatio;
+        var (pos, size) = sprite.GetScreenRect(ScreenSize);
 
         Vector2 originNorm = AnchorHelper.ToNormalised(sprite.Origin);
         Vector2 originOffset = originNorm * size;
@@ -76,7 +84,6 @@ public class SpriteManager : IDisposable {
             anchorNorm.Y * ScreenSize.Y
         );
 
-        Vector2 pos = sprite.Position - originOffset + anchorOffset;
 
         bool hovering = mousePos.X >= pos.X &&
                         mousePos.X <= pos.X + size.X &&

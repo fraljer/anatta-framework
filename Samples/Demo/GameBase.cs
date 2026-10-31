@@ -8,6 +8,7 @@ using Anatta.Framework.Graphics.Sprites;
 using Anatta.Framework.Storage;
 using Anatta.Framework.Sound;
 using Anatta.Framework.Input;
+using Anatta.Framework.Windowing;
 namespace Demo;
 
 public class GameBase : Game
@@ -21,7 +22,7 @@ public class GameBase : Game
 
     public static Screen ClickToEntered;
 
-    public GameBase(Vector2i tize, string title = "Demo Game") : base(tize, title, false) {
+    public GameBase(Vector2i tize, string title = "Demo Game") : base(new GameOptions(tize, title)) {
         _spriteManager = new();
         _spriteManagerOverlay = new();
         _cursorSpriteManager = new();
