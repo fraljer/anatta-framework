@@ -24,6 +24,10 @@ public abstract class Drawable : IDrawable, IUpdatable {
     public Vector2 Scale { get; set; } = Vector2.One;
     public float CornerRadius { get; set; }
     public IDrawable? Parent { get; set; }
+
+    /// <summary>
+    /// Lower values on top.
+    /// </summary>
     public float Depth { get; set; } = 1f;
     public bool HandleInput { get; set; }
 
