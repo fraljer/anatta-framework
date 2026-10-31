@@ -125,7 +125,7 @@ public class SpriteManager : IDisposable {
             _lastClickTime.Remove(key);
 
         _elapsedTime += Time.Delta;
-        foreach (var item in _managables.AsEnumerable().Reverse().OrderByAscending(i => i is Drawable d ? d.Depth : 0f))
+        foreach (var item in _managables.AsEnumerable().Reverse().OrderBy(i => i is Drawable d ? d.Depth : 0f))
             UpdateItem(item);
     }
     public void Draw() {
