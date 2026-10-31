@@ -4,7 +4,7 @@ namespace Anatta.Framework.Storage.Loaders;
 
 public class FontLoader : IAssetLoader {
     public string Folder => "Fonts";
-    
+
     public bool CanLoad(Type type) {
         return type == typeof(FontFace);
     }

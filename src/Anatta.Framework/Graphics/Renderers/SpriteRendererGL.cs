@@ -28,14 +28,13 @@ public class SpriteRendererGL : IRenderer {
         1f, 1f, 1f, 1f,
         1f, 0f, 1f, 0f
     };
-    
-    public void Init()
-    {
+
+    public void Init() {
         if (_initialized) return;
-        
+
         _vao = GL.GenVertexArray();
         _vbo = GL.GenBuffer();
-        
+
         _qoobo = GL.GenBuffer();
         GL.BindBuffer(BufferTarget.UniformBuffer, _qoobo);
         GL.BufferData(BufferTarget.UniformBuffer, 256, IntPtr.Zero, BufferUsage.DynamicDraw);
@@ -62,7 +61,7 @@ public class SpriteRendererGL : IRenderer {
 
         GL.BindVertexArray(0);
         GL.BindBuffer(BufferTarget.ArrayBuffer, 0);
-        
+
         _initialized = true;
     }
     public void Use(int screenW, int screenH) {
@@ -70,10 +69,10 @@ public class SpriteRendererGL : IRenderer {
         _shd.Use();
         GL.Uniform1i(GL.GetUniformLocation(_shd.Handle, "tex"), 0);
 
-        
+
         _projection = Matrix4.CreateOrthographicOffCenter(0, screenW, screenH, 0, -1, 1);
-        
-        
+
+
         GL.ActiveTexture(TextureUnit.Texture0);
         GL.BindVertexArray(_vao);
         GL.BindBufferBase(BufferTarget.UniformBuffer, 0, _qoobo);
@@ -109,10 +108,10 @@ public class SpriteRendererGL : IRenderer {
         _commands.Clear();
         GL.BindVertexArray(0);
     }
-    
+
     public void Dispose() {
         if (!_initialized) return;
-        
+
         GL.DeleteBuffer(_vbo);
         GL.DeleteBuffer(_qoobo);
         GL.DeleteVertexArray(_vao);
@@ -120,7 +119,7 @@ public class SpriteRendererGL : IRenderer {
         _shd!.Dispose(); // if it's already disposing, shader CAN'T be null, right?
         _initialized = false;
     }
-    
+
     private static void WriteMatrix(byte[] buf, int offset, Matrix4 m) {
         float[] floats = [
             m.M11, m.M12, m.M13, m.M14,

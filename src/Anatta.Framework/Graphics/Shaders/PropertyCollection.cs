@@ -1,7 +1,7 @@
-﻿using System.Collections;
-using System.Globalization;
-using Anatta.Framework.Graphics.Interfaces;
+﻿using Anatta.Framework.Graphics.Interfaces;
 using OpenTK.Mathematics;
+using System.Collections;
+using System.Globalization;
 
 namespace Anatta.Framework.Graphics.Shaders;
 
@@ -26,12 +26,10 @@ public class PropertyCollection : IEnumerable<ShaderProperty> {
             if (value.GetType() != prop.Type) {
                 try {
                     coerced = Convert.ChangeType(value, prop.Type, CultureInfo.InvariantCulture);
-                }
-                catch {
+                } catch {
                     return;
                 }
-            }
-            else {
+            } else {
                 coerced = value;
             }
 

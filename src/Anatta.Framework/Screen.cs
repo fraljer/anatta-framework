@@ -1,6 +1,5 @@
+using Anatta.Framework.Graphics;
 using Anatta.Framework.Graphics.Sprites;
-using Anatta.Framework.Graphics ;
-using Anatta.Framework.Graphics.Interfaces;
 using OpenTK.Mathematics;
 
 namespace Anatta.Framework;
@@ -23,6 +22,6 @@ public class Screen : CompositeDrawable, IDisposable {
     public virtual void Dispose() {
         ClearInternal();
     }
-    
+
     public override Vector2 GetSize() => SpriteManager.ScreenSize;
 }

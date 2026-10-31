@@ -6,7 +6,7 @@ public class Transformation {
     public enum Type {
         Move, Scale, Rotate, Colour, Fade
     }
-    
+
     public Type TransformType;
 
     public Vector2 VecStart;
@@ -14,7 +14,7 @@ public class Transformation {
 
     public Colour4 ColStart;
     public Colour4 ColEnd;
-    
+
     public float FloatStart;
     public float FloatEnd;
 
@@ -22,7 +22,7 @@ public class Transformation {
     public float EndTime;
 
     public Easing Easing;
-    
+
     public Transformation(Type type, Vector2 start, Vector2 end, float startTime, float endTime, Easing easing = Easing.None) {
         TransformType = type;
         VecStart = start;
@@ -31,7 +31,7 @@ public class Transformation {
         EndTime = endTime;
         Easing = easing;
     }
-    
+
     public Transformation(Type type, Colour4 start, Colour4 end, float startTime, float endTime, Easing easing = Easing.None) {
         TransformType = type;
         ColStart = start;

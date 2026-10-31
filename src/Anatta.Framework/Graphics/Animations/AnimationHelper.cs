@@ -10,9 +10,8 @@ public static class AnimationHelper {
     public static float Lerp(float a, float b, float t) {
         return a + (b - a) * t;
     }
-    
-    public static Colour4 Lerp(Colour4 a, Colour4 b, float t)
-    {
+
+    public static Colour4 Lerp(Colour4 a, Colour4 b, float t) {
         return new Colour4(
             MathHelper.Lerp(a.R, b.R, t),
             MathHelper.Lerp(a.G, b.G, t),

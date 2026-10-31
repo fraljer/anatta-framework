@@ -132,7 +132,7 @@ public abstract class Drawable : IDrawable, IUpdatable {
     }
 
     public ITransformable Then() => this;
-    
+
     private float startChain() {
         return _chainClock > _clock ? _chainClock : _clock;
     }

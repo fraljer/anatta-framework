@@ -1,6 +1,6 @@
 using Anatta.Framework.Configuration;
-using OpenTK.Mathematics;
 using OpenTK.Graphics.OpenGL;
+using OpenTK.Mathematics;
 using OpenTK.Windowing.GraphicsLibraryFramework;
 
 namespace Anatta.Framework;
@@ -13,26 +13,26 @@ public class Window : IDisposable {
     public KeyboardState KeyboardState => _backend.KeyboardState;
 
     public event Action? Load {
-        add => _backend.Load += value; 
+        add => _backend.Load += value;
         remove => _backend.Load -= value;
     }
     public event Action<float>? RenderFrame {
-        add => _backend.RenderFrame += value; 
+        add => _backend.RenderFrame += value;
         remove => _backend.RenderFrame -= value;
     }
     public event Action<Vector2i>? Resized {
-        add => _backend.Resized += value; 
+        add => _backend.Resized += value;
         remove => _backend.Resized -= value;
     }
     public event Action? Unload {
-        add => _backend.Unload += value; 
+        add => _backend.Unload += value;
         remove => _backend.Unload -= value;
     }
 
     internal Window(Vector2i size, string title) {
         _backend = FrameworkConfig.sRenderer.Value switch {
             Renderer.GL => new DefaultWindowBackend(size, title),
-            var r=> throw new NotSupportedException(
+            var r => throw new NotSupportedException(
                 $"Renderer {r} is not supported on this platform.")
         };
     }

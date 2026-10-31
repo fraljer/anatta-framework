@@ -1,6 +1,5 @@
-﻿using Anatta.Framework.Graphics.OpenGL;
-using Anatta.Framework.Graphics.Interfaces;
-
+﻿using Anatta.Framework.Graphics.Interfaces;
+using Anatta.Framework.Graphics.OpenGL;
 using SixLabors.ImageSharp;
 using SixLabors.ImageSharp.PixelFormats;
 
@@ -17,7 +16,7 @@ public class Texture : ITexture {
     public static Texture WhitePixel { get; } = FromRawBytes(new byte[] { 255, 255, 255, 255 }, 1, 1);
 
     private Texture() { }
-    
+
     public static Texture FromBytes(byte[] bytes) {
         using var image = Image.Load<Rgba32>(bytes);
         var raw = new byte[image.Width * image.Height * 4];

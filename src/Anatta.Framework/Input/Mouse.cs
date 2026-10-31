@@ -52,8 +52,7 @@ public static class Mouse {
     public static bool IsButtonReleased(Button button) {
         return !_current.Contains(button) && _previous.Contains(button);
     }
-    public enum Button
-    {
+    public enum Button {
         Left,
         Middle,
         Right,

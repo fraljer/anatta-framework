@@ -1,27 +1,25 @@
 using Anatta.Framework.Graphics;
-using System.Reflection; 
 using Anatta.Framework.Storage.Loaders;
+using System.Reflection;
 
 namespace Anatta.Framework.Storage {
-    public static class Resource
-    {
+    public static class Resource {
         private static readonly List<IResourceStore> Stores = new();
         private static AssetCache Cache = new();
         private static readonly List<IAssetLoader> Loaders = new();
-        
-        static Resource()
-        {
+
+        static Resource() {
             RegisterLoader(new TextureLoader());
             RegisterLoader(new SampleLoader());
             RegisterLoader(new TrackLoader());
             RegisterLoader(new FontLoader());
         }
-        
+
         public static void RegisterLoader(IAssetLoader loader) {
             if (!Loaders.Contains(loader))
                 Loaders.Add(loader);
         }
-        
+
         public static void AddStore(IResourceStore store) {
             if (!Stores.Contains(store))
                 Stores.Add(store);
@@ -34,8 +32,7 @@ namespace Anatta.Framework.Storage {
 
             return loader;
         }
-        public static T Load<T>(string name, IAssetLoader? assetLoader = null)
-        {
+        public static T Load<T>(string name, IAssetLoader? assetLoader = null) {
             var loader = assetLoader ?? FindLoader(typeof(T));
 
             string fullName = $"{loader.Folder}/{name}";
@@ -45,12 +42,10 @@ namespace Anatta.Framework.Storage {
                 return (T)loader.Load(name, bytes);
             });
         }
-        private static byte[] Read(string fullName)
-        {
+        private static byte[] Read(string fullName) {
             Stream? stream = null;
 
-            foreach (var store in Stores)
-            {
+            foreach (var store in Stores) {
                 stream = store.Open(fullName);
 
                 if (stream != null)

@@ -1,9 +1,9 @@
-using Anatta.Framework.Input;
 using Anatta.Framework.Graphics.Helpers;
 using Anatta.Framework.Graphics.Interfaces;
 using Anatta.Framework.Graphics.Renderers;
-using OpenTK.Mathematics;
+using Anatta.Framework.Input;
 using Anatta.Framework.Threading;
+using OpenTK.Mathematics;
 
 namespace Anatta.Framework.Graphics.Sprites;
 
@@ -13,10 +13,10 @@ public class SpriteManager : IDisposable {
     private double _elapsedTime;
 
     private readonly List<IDrawable> _managables = new();
-    public static Vector2i ScreenSize { get; set;  }
-    
+    public static Vector2i ScreenSize { get; set; }
+
     internal IRenderer Renderer;
-    
+
     private bool _wasMouseDown;
     public IEnumerable<IDrawable> GetAll() => _managables;
 
@@ -54,8 +54,7 @@ public class SpriteManager : IDisposable {
         if (item is Drawable sprite)
             HandleInput(sprite);
 
-        if (item is CompositeDrawable c)
-        {
+        if (item is CompositeDrawable c) {
             foreach (var child in c.Children)
                 UpdateItem(child);
         }
@@ -63,7 +62,7 @@ public class SpriteManager : IDisposable {
     #region INPUT
     private void HandleInput(Drawable sprite) {
         if (!sprite.HandleInput) return;
-        
+
         var mousePos = new Vector2(Mouse.X, Mouse.Y);
 
         Vector2 size = sprite.GetSize() * sprite.Scale;
@@ -84,10 +83,8 @@ public class SpriteManager : IDisposable {
                         mousePos.Y >= pos.Y &&
                         mousePos.Y <= pos.Y + size.Y;
 
-        if (hovering)
-        {
-            if (!sprite.IsHovering)
-            {
+        if (hovering) {
+            if (!sprite.IsHovering) {
                 sprite.IsHovering = true;
                 sprite.TriggerHover();
             }
@@ -99,19 +96,15 @@ public class SpriteManager : IDisposable {
                     (_elapsedTime - lastTime) <= DoubleClickdel) {
                     sprite.TriggerDoubleClick();
                     _lastClickTime.Remove(sprite);
-                }
-                else {
+                } else {
                     sprite.TriggerClick();
                     _lastClickTime[sprite] = _elapsedTime;
                 }
             }
 
             _wasMouseDown = isDown;
-        }
-        else
-        {
-            if (sprite.IsHovering)
-            {
+        } else {
+            if (sprite.IsHovering) {
                 sprite.IsHovering = false;
                 sprite.TriggerHoverLost();
             }
@@ -131,10 +124,10 @@ public class SpriteManager : IDisposable {
     public void Draw() {
         var screenH = ScreenSize.Y;
         var screenW = ScreenSize.X;
-        
-        
+
+
         Renderer.Init();
-        
+
         Renderer.Use(screenW, screenH);
 
 
@@ -143,18 +136,16 @@ public class SpriteManager : IDisposable {
 
         Renderer.Kill();
     }
-    private void _Draw(IDrawable item)
-    {
+    private void _Draw(IDrawable item) {
         if (item is CompositeDrawable container) {
             foreach (var child in container.Children)
                 _Draw(child);
-        }
-        else if (item is Drawable drawable) {
+        } else if (item is Drawable drawable) {
             var cmd = drawable.BuildRenderCommand(ScreenSize);
             Renderer.Submit(cmd);
         }
     }
-    
+
     public void InvalidateInput() {
         _wasMouseDown = false;
 
@@ -182,7 +173,7 @@ public class SpriteManager : IDisposable {
         }
 
         _managables.Clear();
-        
+
         Renderer.Dispose();
     }
 }

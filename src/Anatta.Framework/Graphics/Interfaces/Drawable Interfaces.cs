@@ -27,8 +27,7 @@ public interface IDrawable : ITransformable {
     public float Depth { get; set; }
 }
 
-public interface ITexturedDrawable : IDrawable
-{
+public interface ITexturedDrawable : IDrawable {
     public Texture Texture { get; }
     public float CornerRadius { get; set; }
 }

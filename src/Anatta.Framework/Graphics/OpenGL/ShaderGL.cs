@@ -1,20 +1,18 @@
-using System.Reflection;
 using Anatta.Framework.Graphics.Interfaces;
 using Anatta.Framework.Logging;
 using OpenTK.Graphics.OpenGL;
-using G = OpenTK.Graphics.OpenGL.GL;
 using OpenTK.Mathematics;
+using System.Reflection;
+using G = OpenTK.Graphics.OpenGL.GL;
 
 namespace Anatta.Framework.Graphics.OpenGL;
 
-public class ShaderGL : IShader
-{
+public class ShaderGL : IShader {
     public int Handle { get; set; }
     private int Gandle => Handle;
     private Logger _logger = new("Shader");
 
-    internal static ShaderGL Load(string vertex, string fragment)
-    {
+    internal static ShaderGL Load(string vertex, string fragment) {
         var a = Assembly.GetExecutingAssembly();
 
         using Stream vr = a.GetManifestResourceStream($"Anatta.Framework.Resources.{vertex}")
@@ -28,13 +26,12 @@ public class ShaderGL : IShader
         return new ShaderGL(streamReaderVertex.ReadToEnd(), streamReaderFragment.ReadToEnd());
     }
 
-    public ShaderGL(string vtx, string frg)
-    {
+    public ShaderGL(string vtx, string frg) {
         int vtxS = GL.CreateShader(ShaderType.VertexShader);
         GL.ShaderSource(vtxS, vtx);
         GL.CompileShader(vtxS);
         CheckCompile(vtxS, "vertex");
-        
+
         int frgS = GL.CreateShader(ShaderType.FragmentShader);
         GL.ShaderSource(frgS, frg);
         GL.CompileShader(frgS);
@@ -44,27 +41,24 @@ public class ShaderGL : IShader
         GL.AttachShader(Handle, vtxS);
         GL.AttachShader(Handle, frgS);
         GL.LinkProgram(Handle);
-        
+
         G.GetProgrami(Handle, ProgramProperty.LinkStatus, out int success);
-        if (success == 0)
-        {
+        if (success == 0) {
             GL.GetProgramInfoLog(Handle, out string info);
             _logger.Error("Shader error!");
             throw new Exception($"ur fucking shader broke bro {info}");
         }
-        
+
         G.DetachShader(Handle, vtxS);
         G.DetachShader(Handle, frgS);
         G.DeleteShader(vtxS);
         G.DeleteShader(frgS);
     }
-    
-    
-    private void CheckCompile(int shader, string type)
-    {
+
+
+    private void CheckCompile(int shader, string type) {
         G.GetShaderi(shader, ShaderParameterName.CompileStatus, out int success);
-        if (success == 0)
-        {
+        if (success == 0) {
             GL.GetShaderInfoLog(shader, out string info);
             _logger.Error("Shader error!");
             throw new Exception($"ur {type} shader fucking broke: {info}");
@@ -72,19 +66,16 @@ public class ShaderGL : IShader
     }
 
     public void Use() => G.UseProgram(Handle);
-    
-    public void SetMatrix4(string name, Matrix4 mat)
-    {
+
+    public void SetMatrix4(string name, Matrix4 mat) {
         int loc = G.GetUniformLocation(Gandle, name);
-        GL.UniformMatrix4f(loc, 1, false, ref mat); 
+        GL.UniformMatrix4f(loc, 1, false, ref mat);
     }
-    public void SetFloat(string name, float value)
-    {
+    public void SetFloat(string name, float value) {
         int loc = G.GetUniformLocation(Handle, name);
         G.Uniform1f(loc, value);
     }
-    public void SetInt(string name, int value)
-    {
+    public void SetInt(string name, int value) {
         int loc = G.GetUniformLocation(Handle, name);
         G.Uniform1i(loc, value);
     }
@@ -96,18 +87,15 @@ public class ShaderGL : IShader
         int loc = GL.GetUniformLocation(Handle, name);
         GL.Uniform1i(loc, value ? 1 : 0);
     }
-    public void SetVector2(string name, Vector2 vec)
-    {
+    public void SetVector2(string name, Vector2 vec) {
         int loc = G.GetUniformLocation(Gandle, name);
         GL.Uniform2f(loc, vec.X, vec.Y);
     }
-    public void SetVector3(string name, Vector3 vec)
-    {
+    public void SetVector3(string name, Vector3 vec) {
         int loc = G.GetUniformLocation(Handle, name);
         G.Uniform3f(loc, vec.X, vec.Y, vec.Z);
     }
-    public void SetVector4(string name, Vector4 vec)
-    {
+    public void SetVector4(string name, Vector4 vec) {
         int loc = G.GetUniformLocation(Handle, name);
         G.Uniform4f(loc, vec.X, vec.Y, vec.Z, vec.W);
     }

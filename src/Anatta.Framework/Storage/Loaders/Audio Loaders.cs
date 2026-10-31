@@ -16,7 +16,7 @@ public class SampleLoader : IAssetLoader {
 
 public class TrackLoader : IAssetLoader {
     public string Folder => "Audio/Tracks";
-    
+
     public bool CanLoad(Type type) {
         return type == typeof(Track);
     }

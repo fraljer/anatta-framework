@@ -5,7 +5,8 @@ using SixLabors.ImageSharp.PixelFormats;
 using SixLabors.ImageSharp.Processing;
 using _Colour = SixLabors.ImageSharp.Color;
 
-namespace Anatta.Framework.Graphics.Renderers; 
+namespace Anatta.Framework.Graphics.Renderers;
+
 public static class NativeTextRenderer {
     public static Texture CreateString(
         FontFace font,
@@ -13,7 +14,7 @@ public static class NativeTextRenderer {
         float size,
         ColourInfo colour,
         int padding = 4) {
-        
+
         var data = font.Bytes;
         FontCollection x = new();
         FontFamily y = x.Add(new MemoryStream(data));
@@ -25,16 +26,15 @@ public static class NativeTextRenderer {
         };
 
         FontRectangle xx = TextMeasurer.MeasureBounds(text, w);
-        
+
         int width = (int)MathF.Ceiling(xx.Width) + padding * 2 * 2;
         int height = (int)MathF.Ceiling(xx.Height) + padding * 2 * 2;
-        
+
         float drawX = padding;
         float drawY = padding;
 
         using Image<Rgba32> yy = new(width, height);
-        yy.Mutate(ctx =>
-        {
+        yy.Mutate(ctx => {
             ctx.Clear(_Colour.Transparent);
             ctx.DrawText(
                 text,
@@ -42,7 +42,7 @@ public static class NativeTextRenderer {
                 new _Colour(new System.Numerics.Vector4(colour.Top.R, colour.Top.G, colour.Top.B, 255f)),
                 new PointF(drawX, drawY));
         });
-    
+
         byte[] zz = new byte[width * height * 4];
         yy.CopyPixelDataTo(zz);
 

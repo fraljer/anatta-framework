@@ -1,23 +1,22 @@
-using System.Reflection;
-using System.Runtime.InteropServices;
 using Anatta.Framework.Configuration;
 using Anatta.Framework.Graphics.Sprites;
 using Anatta.Framework.Logging;
 using Anatta.Framework.Threading;
 using OpenTK.Mathematics;
+using System.Runtime.InteropServices;
 
 namespace Anatta.Framework;
 
-public class Application : IDisposable {  
+public class Application : IDisposable {
     private Time _time { get; } = new Time();
     public Scheduler Scheduler { get; } = new Scheduler();
-    
+
     private readonly Window _window;
 
     private Logger logger = new("Application");
 
     private Logger _frameworkLogger = new("Framework");
-    
+
     public static FrameworkConfig Config { get; set; }
 
     public static WindowManager WindowManager { get; private set; } = new WindowManager();
@@ -48,9 +47,9 @@ public class Application : IDisposable {
 
 
         FrameworkController.GlobalGame = this;
-        
+
         Config = new FrameworkConfig();
-        
+
         _window = new(size, title);
         Window = _window;
 
@@ -62,7 +61,7 @@ public class Application : IDisposable {
 
         Instance = this;
     }
-    
+
     protected virtual void Initialise() { }
     protected virtual void Update() { }
 
@@ -72,8 +71,7 @@ public class Application : IDisposable {
 
     public void Run() => _window.Run();
 
-    private void OnLoad()
-    {
+    private void OnLoad() {
         _frameworkLogger.Info($"Window Size: {_window.Size.X}x{_window.Size.Y}");
         _frameworkLogger.Info($"Renderer: {FrameworkConfig.sRenderer.ToString()}");
         _frameworkLogger.Info($"Graphics Renderer: {_window.GetGraphicsRenderer()}");
@@ -93,25 +91,24 @@ public class Application : IDisposable {
         _window.OnLoad();
         Initialise();
     }
-    
+
     public void Exit() {
         OnExit();
         _window.Dispose();
     }
 
-    private void OnRenderFrame(float dt)
-    {
+    private void OnRenderFrame(float dt) {
         Time.Update(dt);
 
         Scheduler.Update();
-        
+
         Update();
 
         _window.Clear();
 
         Draw();
     }
-    
+
 
     private void OnResize(Vector2i size) {
         WindowManager.Width = size.X;
@@ -123,13 +120,11 @@ public class Application : IDisposable {
         );
     }
 
-    private void OnUnload()
-    {
+    private void OnUnload() {
         OnExit();
     }
 
-    public void Dispose()
-    {
+    public void Dispose() {
         _window.Dispose();
         logger.Info("Application disposed.");
     }

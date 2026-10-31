@@ -1,15 +1,14 @@
-using ManagedBass;
-using System.Runtime.InteropServices;
-using System.Collections.Concurrent;
-using Anatta.Framework.Storage;
 using Anatta.Framework.Logging;
+using Anatta.Framework.Storage;
+using ManagedBass;
 using OpenTK.Audio.OpenAL;
 using OpenTK.Audio.OpenAL.ALC;
+using System.Collections.Concurrent;
+using System.Runtime.InteropServices;
 
 
 namespace Anatta.Framework.Sound {
-    public static class Audio
-    {
+    public static class Audio {
         public enum Bindings {
             Bass = 1,
             /// <summary>
@@ -19,23 +18,22 @@ namespace Anatta.Framework.Sound {
         }
 
         public static Bindings Binding = Bindings.Bass;
-        
+
         private static bool _useOpenAl = false;
         static readonly ConcurrentDictionary<int, byte> _alSources = new();
 
         static bool _bassInitialized = false;
 
         internal static Logger logger = new("Audio");
-        
-        static readonly ConcurrentDictionary<int, GCHandle> PinnedBuffers = new(); 
+
+        static readonly ConcurrentDictionary<int, GCHandle> PinnedBuffers = new();
         static readonly ConcurrentDictionary<int, int> AlBuffers = new();
 
         static bool openAlInitialized = false;
         static ALCDevice _device;
         static ALCContext _context;
         static int _currentMusicStream = 0;
-        internal static byte[] LoadAudio(string resourceName)
-        {
+        internal static byte[] LoadAudio(string resourceName) {
             return Resource.Load<byte[]>(resourceName);
         }
         public static double GetPositionSeconds(int stream) {
@@ -48,8 +46,7 @@ namespace Anatta.Framework.Sound {
             long len = Bass.ChannelGetLength(stream);
             return Bass.ChannelBytes2Seconds(stream, len);
         }
-        internal static int Play(byte[] data, bool loop = false)
-        {
+        internal static int Play(byte[] data, bool loop = false) {
             switch (Binding) {
                 case (Bindings.Bass):
                     _useOpenAl = false;
@@ -60,9 +57,9 @@ namespace Anatta.Framework.Sound {
             }
             if (data == null || data.Length == 0)
                 throw new ArgumentException(nameof(data));
-                    
+
             if (_currentMusicStream != 0)
-                    Stop(_currentMusicStream);
+                Stop(_currentMusicStream);
 
             if (_useOpenAl)
                 return _PlayAl(data, loop);
@@ -79,18 +76,16 @@ namespace Anatta.Framework.Sound {
             IntPtr ptr = handle.AddrOfPinnedObject();
 
             int stream = Bass.CreateStream(ptr, 0, data.Length, BassFlags.Prescan);
-            if (stream == 0)
-            {
+            if (stream == 0) {
                 int err = (int)Bass.LastError;
                 handle.Free();
                 throw new InvalidOperationException($"audio failed to create stream: {err}");
             }
 
             PinnedBuffers[stream] = handle;
-            
-            if(!loop)
-                Bass.ChannelSetSync(stream, SyncFlags.End, 0, (handleSync, channel, dataPtr, user) =>
-                {
+
+            if (!loop)
+                Bass.ChannelSetSync(stream, SyncFlags.End, 0, (handleSync, channel, dataPtr, user) => {
                     if (PinnedBuffers.TryRemove(channel, out var h) && h.IsAllocated)
                         h.Free();
                     Bass.StreamFree(channel);
@@ -99,8 +94,7 @@ namespace Anatta.Framework.Sound {
             Bass.ChannelPlay(stream);
             return stream;
         }
-        private static void _InitAL()
-        {
+        private static void _InitAL() {
             if (openAlInitialized)
                 return;
 
@@ -117,8 +111,7 @@ namespace Anatta.Framework.Sound {
             openAlInitialized = true;
         }
 
-        private static int _PlayAl(byte[] compressedData, bool loop)
-        {
+        private static int _PlayAl(byte[] compressedData, bool loop) {
             _InitAL();
 
             int sampleRate;
@@ -153,8 +146,7 @@ namespace Anatta.Framework.Sound {
                 if (AlBuffers.TryRemove(stream, out int buffer))
                     AL.DeleteBuffer(buffer);
                 AL.DeleteSource(stream);
-            }
-            else {
+            } else {
                 Bass.ChannelStop(stream);
                 Bass.StreamFree(stream);
                 if (PinnedBuffers.TryRemove(stream, out var h) && h.IsAllocated)
@@ -165,8 +157,7 @@ namespace Anatta.Framework.Sound {
                 _currentMusicStream = 0;
         }
 
-        internal static void Shutdown()
-        {
+        internal static void Shutdown() {
             if (!openAlInitialized)
                 return;
 
@@ -176,10 +167,9 @@ namespace Anatta.Framework.Sound {
 
             openAlInitialized = false;
         }
-        private static byte[] _DecodeToPcm(byte[] compressedData, out int sampleRate, out int channels)
-        {
+        private static byte[] _DecodeToPcm(byte[] compressedData, out int sampleRate, out int channels) {
             _InitBass();
-            
+
             int stream = Bass.CreateStream(
                 compressedData,
                 0,
@@ -204,12 +194,10 @@ namespace Anatta.Framework.Sound {
 
             return pcm;
         }
-        static void _InitBass()
-        {
+        static void _InitBass() {
             if (_bassInitialized) return;
 
-            if (!Bass.Init())
-            {
+            if (!Bass.Init()) {
                 if (!Bass.Init(0))
                     throw new InvalidOperationException($"Bass init failed: {Bass.LastError}");
             }

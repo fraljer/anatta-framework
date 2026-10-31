@@ -32,8 +32,7 @@ public class Logger {
 
         try {
             File.AppendAllText(logFilePath, logEntry + Environment.NewLine);
-        }
-        catch (Exception ex) {
+        } catch (Exception ex) {
             Console.WriteLine($"[Logger Error] Failed to write to log file: {ex.Message}");
         }
     }

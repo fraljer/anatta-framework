@@ -1,6 +1,7 @@
 using OpenTK.Mathematics;
 
-namespace Anatta.Framework; 
+namespace Anatta.Framework;
+
 public class WindowManager {
     internal Action? OnResize;
 
@@ -23,13 +24,13 @@ public class WindowManager {
     public int HeightScaled => (int)Math.Ceiling((float)Height / Ratio);
 
     public float Ratio => (float)Height / 480f;
-		
+
     public int NonWidescreenOffsetX => Math.Max(0, (int)(((float)Width - (float)Height * 4f / 3f) / 2f));
 
     public float OffsetXScaled => (float)NonWidescreenOffsetX / Ratio;
 
     public float WidthWidescreenRatio => (float)WidthScaled / 640f;
-		
+
     public bool IsWidescreen => NonWidescreenOffsetX > 0;
 
     public float RatioScaleDown => 1f / Ratio;
@@ -52,7 +53,7 @@ public class WindowManager {
         }
         Width = width;
         Height = height;
-        
+
         OnResize?.Invoke();
     }
 }

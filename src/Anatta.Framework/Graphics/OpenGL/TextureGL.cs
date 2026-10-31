@@ -1,8 +1,7 @@
 using Anatta.Framework.Graphics.Interfaces;
+using OpenTK.Graphics.OpenGL;
 using SixLabors.ImageSharp;
 using SixLabors.ImageSharp.PixelFormats;
-using OpenTK.Graphics.OpenGL;
-using Anatta.Framework.Storage;
 
 namespace Anatta.Framework.Graphics.OpenGL;
 
@@ -15,7 +14,7 @@ public class TextureGL : ITexture {
     /// Width of the current Texture.
     /// </summary>
     public int Width { get; private set; }
-    
+
     public int Height { get; private set; }
 
     public static TextureGL SetData(byte[] bytes) {

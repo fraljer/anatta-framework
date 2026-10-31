@@ -9,29 +9,24 @@ public class ConfigKeyAttribute(string key, object? defaultValue = null) : Attri
     public object? DefaultValue { get; } = defaultValue;
 }
 
-public abstract class ConfigurationManager
-{
+public abstract class ConfigurationManager {
     private readonly string _filePath;
     private bool _initialized;
-    
-    private static readonly JsonSerializerOptions JsonOptions = new()
-    {
+
+    private static readonly JsonSerializerOptions JsonOptions = new() {
         WriteIndented = true,
         Converters = { new JsonStringEnumConverter() }
     };
-    
+
     /// <remarks>Even if the <see cref="Bindable{T}"/> is static, you will still need to instantiate it at least once.</remarks>
-    protected ConfigurationManager(string filePath)
-    {
+    protected ConfigurationManager(string filePath) {
         _filePath = filePath;
     }
-    
+
     private readonly Dictionary<string, object> _values = new();
 
-    protected Bindable<T> GetValue<T>(string key, T defaultValue = default!)
-    {
-        if (_values.TryGetValue(key, out var existing))
-        {
+    protected Bindable<T> GetValue<T>(string key, T defaultValue = default!) {
+        if (_values.TryGetValue(key, out var existing)) {
             if (existing is Bindable<T> typed)
                 return typed;
 
@@ -43,9 +38,8 @@ public abstract class ConfigurationManager
         _values[key] = bindable;
         return bindable;
     }
-    
-    public void Initialize()
-    {
+
+    public void Initialize() {
         if (_initialized)
             throw new InvalidOperationException("Configuration already initialized.");
         _reg();
@@ -53,50 +47,42 @@ public abstract class ConfigurationManager
         _initialized = true;
     }
 
-    protected void SetValue<T>(string key, T value)
-    {
+    protected void SetValue<T>(string key, T value) {
         var bindable = GetValue<T>(key);
         bindable.Value = value;
     }
 
-    protected T Get<T>(string key)
-    {
+    protected T Get<T>(string key) {
         return GetValue<T>(key).Value;
     }
 
-    protected void WriteValue<T>(string key, T value)
-    {
+    protected void WriteValue<T>(string key, T value) {
         SetValue(key, value);
     }
-    
-    public void Save()
-    {
+
+    public void Save() {
         var dict = new Dictionary<string, object?>();
 
-        foreach (var (key, value) in _values)
-        {
+        foreach (var (key, value) in _values) {
             var valProp = value.GetType().GetProperty("Value");
             dict[key] = valProp?.GetValue(value);
         }
 
-        var json = JsonSerializer.Serialize(dict, new JsonSerializerOptions
-        {
+        var json = JsonSerializer.Serialize(dict, new JsonSerializerOptions {
             WriteIndented = true,
             Converters = { new JsonStringEnumConverter() }
         });
 
         File.WriteAllText(_filePath, json);
     }
-    private void _reg()
-    {
+    private void _reg() {
         var fields = GetType().GetFields(
             System.Reflection.BindingFlags.Instance |
             System.Reflection.BindingFlags.Static |
             System.Reflection.BindingFlags.Public |
             System.Reflection.BindingFlags.NonPublic);
 
-        foreach (var field in fields)
-        {
+        foreach (var field in fields) {
             var attr = field.GetCustomAttributes(typeof(ConfigKeyAttribute), false)
                 .FirstOrDefault() as ConfigKeyAttribute;
 
@@ -118,15 +104,13 @@ public abstract class ConfigurationManager
                 attr.Key,
                 attr.DefaultValue ?? (valueType.IsValueType ? Activator.CreateInstance(valueType) : null)
             ]);
-            
+
             _AutoSave(bindable);
             field.SetValue(field.IsStatic ? null : this, bindable);
         }
     }
-    public void Load()
-    {
-        if (!File.Exists(_filePath))
-        {
+    public void Load() {
+        if (!File.Exists(_filePath)) {
             Save();
             return;
         }
@@ -136,15 +120,13 @@ public abstract class ConfigurationManager
         var data = JsonSerializer.Deserialize<Dictionary<string, JsonElement>>(json, JsonOptions);
         if (data == null) return;
 
-        foreach (var (key, element) in data)
-        {
+        foreach (var (key, element) in data) {
             if (!_values.TryGetValue(key, out var bindable))
                 continue;
 
             var type = bindable.GetType().GenericTypeArguments[0];
 
-            object? value = type switch
-            {
+            object? value = type switch {
                 var t when t.IsEnum => JsonSerializer.Deserialize(element.GetRawText(), type, JsonOptions),
                 var t when t == typeof(int) => element.GetInt32(),
                 var t when t == typeof(float) => element.GetSingle(),
@@ -157,8 +139,7 @@ public abstract class ConfigurationManager
             bindable.GetType().GetProperty("Value")?.SetValue(bindable, value);
         }
     }
-    private void _AutoSave(object? bindable)
-    {
+    private void _AutoSave(object? bindable) {
         var eventInfo = bindable?.GetType().GetEvent("ValueChanged");
         if (eventInfo == null) return;
 
@@ -178,8 +159,7 @@ public abstract class ConfigurationManager
         eventInfo.AddEventHandler(bindable, dynamicHandler);
     }
 
-    private void _SaveDelegate<T>(T _)
-    {
+    private void _SaveDelegate<T>(T _) {
         Save();
     }
 }

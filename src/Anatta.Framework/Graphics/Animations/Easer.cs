@@ -143,121 +143,116 @@ internal class EasingHelper {
 
                 return change / 2.0 * (Math.Sqrt(1.0 - (time -= 2.0) * time) + 1.0) + initial;
             case Easing.InElastic: {
-                if ((time /= duration) == 1.0) {
-                    return initial + change;
-                }
+                    if ((time /= duration) == 1.0) {
+                        return initial + change;
+                    }
 
-                double num5 = duration * 0.3;
-                double num6 = change;
-                double num7 = 1.70158;
-                if (num6 < Math.Abs(change)) {
-                    num6 = change;
-                    num7 = num5 / 4.0;
-                }
-                else {
-                    num7 = num5 / 6.2831854820251465 * Math.Asin(change / num6);
-                }
+                    double num5 = duration * 0.3;
+                    double num6 = change;
+                    double num7 = 1.70158;
+                    if (num6 < Math.Abs(change)) {
+                        num6 = change;
+                        num7 = num5 / 4.0;
+                    } else {
+                        num7 = num5 / 6.2831854820251465 * Math.Asin(change / num6);
+                    }
 
-                return 0.0 - num6 * Math.Pow(2.0, 10.0 * (time -= 1.0)) *
-                    Math.Sin((time * duration - num7) * 6.2831854820251465 / num5) + initial;
-            }
+                    return 0.0 - num6 * Math.Pow(2.0, 10.0 * (time -= 1.0)) *
+                        Math.Sin((time * duration - num7) * 6.2831854820251465 / num5) + initial;
+                }
             case Easing.OutElastic: {
-                if ((time /= duration) == 1.0) {
-                    return initial + change;
-                }
+                    if ((time /= duration) == 1.0) {
+                        return initial + change;
+                    }
 
-                double num = duration * 0.3;
-                double num2 = change;
-                double num3 = 1.70158;
-                if (num2 < Math.Abs(change)) {
-                    num2 = change;
-                    num3 = num / 4.0;
-                }
-                else {
-                    num3 = num / 6.2831854820251465 * Math.Asin(change / num2);
-                }
+                    double num = duration * 0.3;
+                    double num2 = change;
+                    double num3 = 1.70158;
+                    if (num2 < Math.Abs(change)) {
+                        num2 = change;
+                        num3 = num / 4.0;
+                    } else {
+                        num3 = num / 6.2831854820251465 * Math.Asin(change / num2);
+                    }
 
-                return num2 * Math.Pow(2.0, -10.0 * time) *
-                    Math.Sin((time * duration - num3) * 6.2831854820251465 / num) + change + initial;
-            }
+                    return num2 * Math.Pow(2.0, -10.0 * time) *
+                        Math.Sin((time * duration - num3) * 6.2831854820251465 / num) + change + initial;
+                }
             case Easing.OutElasticHalf: {
-                if ((time /= duration) == 1.0) {
-                    return initial + change;
-                }
+                    if ((time /= duration) == 1.0) {
+                        return initial + change;
+                    }
 
-                double num16 = duration * 0.3;
-                double num17 = change;
-                double num18 = 1.70158;
-                if (num17 < Math.Abs(change)) {
-                    num17 = change;
-                    num18 = num16 / 4.0;
-                }
-                else {
-                    num18 = num16 / 6.2831854820251465 * Math.Asin(change / num17);
-                }
+                    double num16 = duration * 0.3;
+                    double num17 = change;
+                    double num18 = 1.70158;
+                    if (num17 < Math.Abs(change)) {
+                        num17 = change;
+                        num18 = num16 / 4.0;
+                    } else {
+                        num18 = num16 / 6.2831854820251465 * Math.Asin(change / num17);
+                    }
 
-                return num17 * Math.Pow(2.0, -10.0 * time) *
-                    Math.Sin((0.5 * time * duration - num18) * 6.2831854820251465 / num16) + change + initial;
-            }
+                    return num17 * Math.Pow(2.0, -10.0 * time) *
+                        Math.Sin((0.5 * time * duration - num18) * 6.2831854820251465 / num16) + change + initial;
+                }
             case Easing.OutElasticQuarter: {
-                if ((time /= duration) == 1.0) {
-                    return initial + change;
-                }
+                    if ((time /= duration) == 1.0) {
+                        return initial + change;
+                    }
 
-                double num13 = duration * 0.3;
-                double num14 = change;
-                double num15 = 1.70158;
-                if (num14 < Math.Abs(change)) {
-                    num14 = change;
-                    num15 = num13 / 4.0;
-                }
-                else {
-                    num15 = num13 / 6.2831854820251465 * Math.Asin(change / num14);
-                }
+                    double num13 = duration * 0.3;
+                    double num14 = change;
+                    double num15 = 1.70158;
+                    if (num14 < Math.Abs(change)) {
+                        num14 = change;
+                        num15 = num13 / 4.0;
+                    } else {
+                        num15 = num13 / 6.2831854820251465 * Math.Asin(change / num14);
+                    }
 
-                return num14 * Math.Pow(2.0, -10.0 * time) *
-                    Math.Sin((0.25 * time * duration - num15) * 6.2831854820251465 / num13) + change + initial;
-            }
+                    return num14 * Math.Pow(2.0, -10.0 * time) *
+                        Math.Sin((0.25 * time * duration - num15) * 6.2831854820251465 / num13) + change + initial;
+                }
             case Easing.InOutElastic: {
-                if ((time /= duration / 2.0) == 2.0) {
-                    return initial + change;
-                }
+                    if ((time /= duration / 2.0) == 2.0) {
+                        return initial + change;
+                    }
 
-                double num10 = duration * 0.44999999999999996;
-                double num11 = change;
-                double num12 = 1.70158;
-                if (num11 < Math.Abs(change)) {
-                    num11 = change;
-                    num12 = num10 / 4.0;
-                }
-                else {
-                    num12 = num10 / 6.2831854820251465 * Math.Asin(change / num11);
-                }
+                    double num10 = duration * 0.44999999999999996;
+                    double num11 = change;
+                    double num12 = 1.70158;
+                    if (num11 < Math.Abs(change)) {
+                        num11 = change;
+                        num12 = num10 / 4.0;
+                    } else {
+                        num12 = num10 / 6.2831854820251465 * Math.Asin(change / num11);
+                    }
 
-                if (time < 1.0) {
-                    return -0.5 * (num11 * Math.Pow(2.0, 10.0 * (time -= 1.0)) *
-                                   Math.Sin((time * duration - num12) * 6.2831854820251465 / num10)) + initial;
-                }
+                    if (time < 1.0) {
+                        return -0.5 * (num11 * Math.Pow(2.0, 10.0 * (time -= 1.0)) *
+                                       Math.Sin((time * duration - num12) * 6.2831854820251465 / num10)) + initial;
+                    }
 
-                return num11 * Math.Pow(2.0, -10.0 * (time -= 1.0)) *
-                    Math.Sin((time * duration - num12) * 6.2831854820251465 / num10) * 0.5 + change + initial;
-            }
+                    return num11 * Math.Pow(2.0, -10.0 * (time -= 1.0)) *
+                        Math.Sin((time * duration - num12) * 6.2831854820251465 / num10) * 0.5 + change + initial;
+                }
             case Easing.InBack: {
-                double num9 = 1.70158;
-                return change * (time /= duration) * time * ((num9 + 1.0) * time - num9) + initial;
-            }
-            case Easing.OutBack: {
-                double num8 = 1.70158;
-                return change * ((time = time / duration - 1.0) * time * ((num8 + 1.0) * time + num8) + 1.0) + initial;
-            }
-            case Easing.InOutBack: {
-                double num4 = 1.70158;
-                if ((time /= duration / 2.0) < 1.0) {
-                    return change / 2.0 * (time * time * (((num4 *= 1.525) + 1.0) * time - num4)) + initial;
+                    double num9 = 1.70158;
+                    return change * (time /= duration) * time * ((num9 + 1.0) * time - num9) + initial;
                 }
+            case Easing.OutBack: {
+                    double num8 = 1.70158;
+                    return change * ((time = time / duration - 1.0) * time * ((num8 + 1.0) * time + num8) + 1.0) + initial;
+                }
+            case Easing.InOutBack: {
+                    double num4 = 1.70158;
+                    if ((time /= duration / 2.0) < 1.0) {
+                        return change / 2.0 * (time * time * (((num4 *= 1.525) + 1.0) * time - num4)) + initial;
+                    }
 
-                return change / 2.0 * ((time -= 2.0) * time * (((num4 *= 1.525) + 1.0) * time + num4) + 2.0) + initial;
-            }
+                    return change / 2.0 * ((time -= 2.0) * time * (((num4 *= 1.525) + 1.0) * time + num4) + 2.0) + initial;
+                }
             case Easing.InBounce:
                 return change - ApplyEasing(Easing.OutBounce, duration - time, 0.0, change, duration) + initial;
             case Easing.OutBounce:

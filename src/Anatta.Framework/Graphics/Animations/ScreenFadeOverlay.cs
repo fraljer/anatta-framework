@@ -1,5 +1,4 @@
-﻿using Anatta.Framework.Graphics;
-using Anatta.Framework.Graphics.Sprites;
+﻿using Anatta.Framework.Graphics.Sprites;
 using OpenTK.Mathematics;
 
 namespace Anatta.Framework.Graphics.Animations;

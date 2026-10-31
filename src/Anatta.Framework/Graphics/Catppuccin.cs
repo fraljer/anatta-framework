@@ -2,8 +2,7 @@ namespace Anatta.Framework.Graphics;
 
 public static class Catppuccin {
 
-    public class Latte
-    { 
+    public class Latte {
         public static Colour4 Rosewater = new Colour4("#dc8a78");
         public static Colour4 Flamingo = new Colour4("#dd7878");
         public static Colour4 Pink = new Colour4("#ea76cb");

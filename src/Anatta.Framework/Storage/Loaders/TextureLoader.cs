@@ -5,7 +5,7 @@ namespace Anatta.Framework.Storage.Loaders;
 
 public class TextureLoader : IAssetLoader {
     public string Folder => "Textures";
-    
+
     public bool CanLoad(Type type) {
         return type == typeof(Texture)
                || type == typeof(ITexture);
@@ -14,14 +14,13 @@ public class TextureLoader : IAssetLoader {
     public object Load(string name, byte[] bytes) {
         if (name.EndsWith(".xnb", StringComparison.OrdinalIgnoreCase))
             return LoadXnbTexture(bytes);
-                
+
         var tex = Texture.FromBytes(bytes);
         return tex;
     }
-    
+
     #region  XNB Loading
-    private static ITexture LoadXnbTexture(byte[] data)
-    {
+    private static ITexture LoadXnbTexture(byte[] data) {
         using var ms = new MemoryStream(data);
         using var br = new BinaryReader(ms);
         if (new string(br.ReadChars(3)) != "XNB")
@@ -34,8 +33,7 @@ public class TextureLoader : IAssetLoader {
         if (compressed)
             throw new NotSupportedException("compressed xnb not supported");
         int readerCount = br.Read7BitEncodedInt();
-        for (int i = 0; i < readerCount; i++)
-        {
+        for (int i = 0; i < readerCount; i++) {
             br.ReadString();
             br.ReadInt32();
         }
@@ -47,11 +45,10 @@ public class TextureLoader : IAssetLoader {
         int mipCount = br.ReadInt32();
         int dataSize = br.ReadInt32();
         byte[] pixelData = br.ReadBytes(dataSize);
-        for (int i = 0; i < pixelData.Length; i += 4)
-        {
+        for (int i = 0; i < pixelData.Length; i += 4) {
             (pixelData[i], pixelData[i + 2]) = (pixelData[i + 2], pixelData[i]);
         }
-                
+
         return Texture.FromRawBytes(pixelData, width, height);
     }
     #endregion

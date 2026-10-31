@@ -1,12 +1,11 @@
-﻿using sVec2  = System.Numerics.Vector2;
-using sVec3  = System.Numerics.Vector3;
-using sVec4  = System.Numerics.Vector4;
-using sMat4  = System.Numerics.Matrix4x4;
-
-using oVec2  = OpenTK.Mathematics.Vector2;
-using oVec3  = OpenTK.Mathematics.Vector3;
-using oVec4  = OpenTK.Mathematics.Vector4;
-using oMat4  = OpenTK.Mathematics.Matrix4;
+﻿using oMat4 = OpenTK.Mathematics.Matrix4;
+using oVec2 = OpenTK.Mathematics.Vector2;
+using oVec3 = OpenTK.Mathematics.Vector3;
+using oVec4 = OpenTK.Mathematics.Vector4;
+using sMat4 = System.Numerics.Matrix4x4;
+using sVec2 = System.Numerics.Vector2;
+using sVec3 = System.Numerics.Vector3;
+using sVec4 = System.Numerics.Vector4;
 
 namespace Anatta.Framework.Helpers;
 

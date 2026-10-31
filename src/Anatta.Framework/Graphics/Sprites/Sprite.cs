@@ -8,7 +8,7 @@ public class Sprite(Texture texture) : Drawable, ITexturedDrawable {
     public Texture Texture { get; protected set; } = texture;
 
     public override void Dispose() => Texture.Dispose();
-    
+
     public override Vector2 GetSize() => new Vector2(Texture.Width, Texture.Height);
 
     public override RenderCommand BuildRenderCommand(Vector2i screenSize) {

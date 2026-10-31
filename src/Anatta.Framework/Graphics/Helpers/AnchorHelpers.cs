@@ -3,10 +3,8 @@ using OpenTK.Mathematics;
 namespace Anatta.Framework.Graphics.Helpers;
 
 public static class AnchorHelper {
-    public static Vector2 ToNormalised(Anchors anchor)
-    {
-        return anchor switch
-        {
+    public static Vector2 ToNormalised(Anchors anchor) {
+        return anchor switch {
             Anchors.TopLeft => new Vector2(0f, 0f),
             Anchors.Top => new Vector2(0.5f, 0f),
             Anchors.TopRight => new Vector2(1f, 0f),
