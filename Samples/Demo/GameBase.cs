@@ -10,7 +10,7 @@ using Anatta.Framework.Sound;
 using Anatta.Framework.Input;
 namespace Demo;
 
-public class GameBase : Application
+public class GameBase : Game
 {
     private SpriteManager _spriteManager;
     private SpriteManager _spriteManagerOverlay;

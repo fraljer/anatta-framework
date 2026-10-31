@@ -55,7 +55,7 @@ internal class DefaultWindowBackend : IWindowBackend {
         }
         _context = SDL.GLCreateContext(_window);
         SDL.GLMakeCurrent(_window, _context);
-        GLLoader.LoadBindings(new _SDLBindingsContext());
+        GLLoader.LoadBindings(new SDLBindingsContext());
     }
     public void Run() {
         Load?.Invoke();
