@@ -20,7 +20,7 @@ public static class NativeTextRenderer {
         FontFamily y = x.Add(new MemoryStream(data));
         Font z = y.CreateFont(size);
 
-        TextOptions w = new(z) {
+        RichTextOptions w = new(z) {
             HorizontalAlignment = HorizontalAlignment.Left,
             VerticalAlignment = VerticalAlignment.Top
         };
@@ -30,18 +30,12 @@ public static class NativeTextRenderer {
         int width = (int)MathF.Ceiling(xx.Width) + padding * 2 * 2;
         int height = (int)MathF.Ceiling(xx.Height) + padding * 2 * 2;
 
-        float drawX = padding;
-        float drawY = padding;
+        w.Origin = new PointF(padding - xx.X, padding - xx.Y);
 
         using Image<Rgba32> yy = new(width, height);
-        yy.Mutate(ctx => {
-            ctx.Clear(_Colour.Transparent);
-            ctx.DrawText(
-                text,
-                z,
-                new _Colour(new System.Numerics.Vector4(colour.Top.R, colour.Top.G, colour.Top.B, 255f)),
-                new PointF(drawX, drawY));
-        });
+        yy.Mutate(ctx => ctx.Paint(canvas =>
+             canvas.DrawText(w, text, Brushes.Solid(
+                 _Colour.FromPixel(new Rgba32(colour.Top.R, colour.Top.G, colour.Top.B, 255))), pen: null)));
 
         byte[] zz = new byte[width * height * 4];
         yy.CopyPixelDataTo(zz);
